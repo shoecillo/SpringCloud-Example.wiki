@@ -1,0 +1,19 @@
+#Spring Cloud Example
+
+Full example with Spring Cloud:
+
+* Eureka Discovery Server
+* Spring Config Server
+* Filesystem Explorer Service
+* MongoDb Service
+
+
+***
+
+See [Spring Cloud](http://projects.spring.io/spring-cloud/) for oficial recefrence
+
+
+In this example we build a cloud system with Spring cloud tools, we need 2 dedicated servers, ***discovery server (Eureka)*** and ***Config server*** .We build a 2 services too, ***Filesystem explorer service*** and ***MongoDb service***.We need all this pieces for register services and serve external configurations.
+
+## Discovery Server (Eureka)
+
