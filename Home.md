@@ -248,7 +248,7 @@ We called to properties ***files-explorer.properties*** then, we go to call our 
 ```properties
 spring.application.name=files-explorer
 spring.cloud.config.uri=http://localhost:8888
-´´´
+```
 
 
 We can see why this file have to read before application, this properties are mandatory for:
