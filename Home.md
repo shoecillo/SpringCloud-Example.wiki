@@ -23,9 +23,3 @@ In this example we build a cloud system with Spring cloud tools, we need 2 dedic
 We need to have been installed [MongoDb](https://www.mongodb.com/download-center#community) for run this example complete,but if you are not interested in MongoDb skills,simply, dont run it.
 
 
-
-
-
-## Conclusion
-With all this we are created a discovery server, a configuration server and 2 services discovered by Eureka and with centralized configuration.
-Well Done!!
