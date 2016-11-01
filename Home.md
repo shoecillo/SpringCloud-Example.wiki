@@ -20,6 +20,7 @@ for the example we use this Spring Cloud version:
 ```
 
 In this example we build a cloud system with Spring cloud tools, we need 2 dedicated servers, ***discovery server (Eureka)*** and ***Config server*** .We build a 2 services too, ***Filesystem explorer service*** and ***MongoDb service***.We need all this pieces for register services and serve external configurations.
+We need to have been installed [MongoDb](https://www.mongodb.com/download-center#community) for run this example complete,but if you are not interested in MongoDb skills,simply, dont run it.
 
 ## Discovery Server (Eureka)
 
