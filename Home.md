@@ -376,8 +376,8 @@ public class Config
 Here we annotate the configuration class with @EnableEurekaClient for make it visible for Eureka.
 Other times the config file is empty because are basic examples, but here we have to configure 2 aspects for MongoDb:
 
-* `@EnableMongoRepositories("com.sh.repository")` Here tell that Mongo repositories can be found in this package
-* Configure 2 beans, `MongoDbFactory` and `MongoTemplate`,here setting host port and Db for make a connection.
+1. `@EnableMongoRepositories("com.sh.repository")` Here tell that Mongo repositories can be found in this package
+2. Configure 2 beans, `MongoDbFactory` and `MongoTemplate`,here setting host port and Db for make a connection.
 
 At this point we have the application configured,but not implemented yet.
  
