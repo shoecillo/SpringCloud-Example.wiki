@@ -303,7 +303,8 @@ For make the example a bit more complete, we go to create a service that connect
 We go to create 2 services,one that obtain the first name from mongoDb from username and other service that returns the count of collection.
 For that we go to do step by step, first of all, the configuration.We want to make this application visible in our cloud, then we have to create a src/main/resources/bootstrap.properties:
 
-´´´properties
+
+```properties
 spring.application.name=mongo-service
 spring.cloud.config.uri=http://localhost:8888
 ```
@@ -312,14 +313,16 @@ Here we give a application name and from what config server we want to get the c
 Now we want to centralize the MongoDb connection in external properties, for that, go to the root project,and in properties folder we find the file mongo-service.properties, we have to create and commit it in the git repository creted for store properties,as same way that we did it in the other service, and the content is:
 
 ```properties
+
 server.port=8050
 mongo.db=mydb
 mongo.host=localhost
 mongo.port=27017
+
 ```
 
 As always, the server.port, that is a spring property and automatically set the port, and later all connection properties for MongoDb,Db name,host and port.
-One commited in the repository, we can start to configure Spring:
+Once commited in the repository, we can start to configure Spring:
 
 ```java
 package com.sh.config;
@@ -371,7 +374,7 @@ public class Config
 
 	}	
 }
-´´´
+```
 
 Here we annotate the configuration class with @EnableEurekaClient for make it visible for Eureka.
 Other times the config file is empty because are basic examples, but here we have to configure 2 aspects for MongoDb:
