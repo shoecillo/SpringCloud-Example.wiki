@@ -249,6 +249,8 @@ We called to properties ***files-explorer.properties*** then, we go to call our 
 spring.application.name=files-explorer
 spring.cloud.config.uri=http://localhost:8888
 ´´´
+
+
 We can see why this file have to read before application, this properties are mandatory for:
 
 1. Identify and register application in Eureka with given name
