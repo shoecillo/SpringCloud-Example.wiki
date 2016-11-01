@@ -113,7 +113,7 @@ public class DiscoverServer {
 	}
 	
 }
-````
+```
 
 We have to configure it in src/main/resources/application.properties file, by default eureka try to autoregister himself,and we dont want to do that.We configure the port too:
 ```properties
