@@ -294,5 +294,8 @@ With @RefreshScope, the @Value variable refresh the value sent by config propert
 
 we can build and run our application but we can be sure that Eureka server and Config Server are previously up.
 
+## MongoDbService
+
+For make the example a bit more complete, we go to create a service that connects with MongoDb through Spring-data.
 
 
