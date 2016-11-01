@@ -296,6 +296,6 @@ we can build and run our application but we can be sure that Eureka server and C
 
 ## MongoDbService
 
-For make the example a bit more complete, we go to create a service that connects with MongoDb through Spring-data.
-
+For make the example a bit more complete, we go to create a service that connects with MongoDb through Spring-data and be explained with more details,we go to see the project structure:
+![Tree](http://shoecillo.drivehq.com/images/MongoService-Tree.png)
 
