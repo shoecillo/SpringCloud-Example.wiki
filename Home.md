@@ -204,5 +204,33 @@ server.port=8888
 spring.cloud.config.server.git.uri=/path/to/your/git/repository
 ```
 In properties file we check 2 entries, we listen on port 8888 and our properties repository will be located in uri entry.
-This is a local repository, we have to create in this path a git repository with _git init_
+This is a local repository, we have to create in this path a git repository with `git init`.
+Will leave the repository empty for now,we will back later.
 
+We have configured the Config server, now we have to write the Spring boot application:
+
+```java
+package com.sh;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.config.server.EnableConfigServer;
+
+@EnableConfigServer
+@SpringBootApplication
+public class ConfigApp {
+    
+    public static void main(String[] args) {
+        SpringApplication.run(ConfigApp.class, args);
+    }
+}
+
+```
+
+Very simple,only adding `@EnableConfigServer` we have created our config server,listening on port 8888 and with properties repository to store services configurations.
+Now we can build the project and execute the jar.
+
+## FileSystem Explorer Service
+
+This service is a filesystem explorer, as FTP, by properties u have to pass the root folder.
+Its a Spring Boot application and will register in the Eureka server and properties file will be server by the Spring Config server.
