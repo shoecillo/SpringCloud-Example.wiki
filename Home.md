@@ -383,4 +383,87 @@ Other times the config file is empty because are basic examples, but here we hav
 2. Configure 2 beans, `MongoDbFactory` and `MongoTemplate`,here setting host port and Db for make a connection.
 
 At this point we have the application configured,but not implemented yet.
+
+
+***
  
+I include a Mongo dump for this example, is in src/main/resources/mydb.zip, extract in one folder and the execute 
+`mongorestore -d mydb <directory_backup>` where <directory_backup> is where we unzipped mydb.zip for import collections.
+
+The collection is very simple,have this structure:
+
+```json
+{
+    "username" : "",
+    "firstName" : "",
+    "lastName" : ""
+}
+```
+
+***
+
+Here we have to build the Entity in first time:
+
+´´´java
+
+package com.sh.entity;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection="users")
+public class UserEntity 
+{
+	@Id
+	public String id;
+	
+	public String username;
+	
+	public String firstName;
+	
+	public String lastName;
+
+	public UserEntity() {
+		
+	}
+	
+	public UserEntity(String userName,String firstName,String lastName) 
+	{
+		this.username = userName;
+		this.firstName = firstName;
+		this.lastName = lastName;
+	}
+	
+	 @Override
+	    public String toString() {
+	        return String.format(
+	                "Customer[id=%s, username='%s',firstName='%s', lastName='%s']",
+	                id,username, firstName, lastName);
+	    }
+}
+
+
+´´´
+
+Here not getters and setters, public fields and override toString() function for pretty format.
+id field is mandatory,but is filled by mongo with a UUID, anyway we have to create it and annotate it wit `@Id` 
+Important, the name of fields are case sensitive and have to match with the fields names of the collection, if not, spring data throws an exception.
+
+Now we have to build the MongoRepository, and interface extended to MongoRepository with 2 types, the entity and String.
+We have to do one repository for each collection where we want to operate.
+
+´´´java
+
+package com.sh.repository;
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import com.sh.entity.UserEntity;
+
+public interface UsersRepository extends MongoRepository<UserEntity, String>  
+{
+	public UserEntity findByUsername(String username);
+	
+}
+
+´´´
