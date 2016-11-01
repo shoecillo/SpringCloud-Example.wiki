@@ -300,6 +300,103 @@ For make the example a bit more complete, we go to create a service that connect
 
 ![Tree](http://shoecillo.drivehq.com/images/MongoService-Tree.png)
 
+pom.xml:
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.sh</groupId>
+  <artifactId>MongoService</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  
+   <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>1.4.1.RELEASE</version>
+   
+</parent>
+<dependencies>
+    <dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-config</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-eureka</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		 <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
+        </dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-eureka-server</artifactId>
+			<scope>test</scope>
+		</dependency>
+    <dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>1.3.2</version>
+		</dependency>
+</dependencies>
+
+<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>Brixton.SR5</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+
+<build>
+	<finalName>MongoService</finalName>
+	<plugins>
+		<plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+	</plugins>
+</build>  
+  
+</project>
+
+```
+
+Here we include `spring-boot-starter-data-mongodb` and eureka,spring boot, actuator is recommended for operations like health, start and stop etc.
+
 We go to create 2 services,one that obtain the first name from mongoDb from username and other service that returns the count of collection.
 For that we go to do step by step, first of all, the configuration.We want to make this application visible in our cloud, then we have to create a src/main/resources/bootstrap.properties:
 
@@ -465,6 +562,43 @@ public interface UsersRepository extends MongoRepository<UserEntity, String>
 	
 }
 
-´´´
+```
 
 Only we had created one method, find a user by username.Spring data with mongo repositories are not required to implements this interface,Spring do it for you, now we will see how to use this interface.
+
+´´´java
+package com.sh.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.sh.entity.UserEntity;
+import com.sh.repository.UsersRepository;
+
+@Service
+public class UsersService {
+
+	@Autowired
+	private UsersRepository repo;
+	
+	public UserEntity getUser(String user)
+	{
+		return repo.findByUsername(user);
+	}
+	
+	public List<UserEntity> getUserList()
+	{
+		return repo.findAll();
+	}
+}
+´´´
+
+We can see 2 methods, in one we use findbyUsername method that we declared in repository, and other method that returns all results of the collection.
+
+The controller is a usual RestController where i use the service class to call Mongo and return results.
+
+## Conclusion
+With all this we are created a discovery server, a configuration server and 2 services discovered by Eureka and with centralized configuration.
+Well Done!!
