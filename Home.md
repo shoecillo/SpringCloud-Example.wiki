@@ -404,8 +404,7 @@ The collection is very simple,have this structure:
 
 Here we have to build the Entity in first time:
 
-´´´java
-
+```java
 package com.sh.entity;
 
 import org.springframework.data.annotation.Id;
@@ -414,14 +413,14 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection="users")
 public class UserEntity 
 {
-	@Id
-	public String id;
+   @Id
+   public String id;
 	
-	public String username;
+   public String username;
 	
-	public String firstName;
+   public String firstName;
 	
-	public String lastName;
+   public String lastName;
 
 	public UserEntity() {
 		
@@ -440,20 +439,20 @@ public class UserEntity
 	                "Customer[id=%s, username='%s',firstName='%s', lastName='%s']",
 	                id,username, firstName, lastName);
 	    }
+
 }
 
-
-´´´
+```
 
 Here not getters and setters, public fields and override toString() function for pretty format.
+`@Document(collection="users")` link this object to mongoDb collection,in this case `users`
 id field is mandatory,but is filled by mongo with a UUID, anyway we have to create it and annotate it wit `@Id` 
 Important, the name of fields are case sensitive and have to match with the fields names of the collection, if not, spring data throws an exception.
 
 Now we have to build the MongoRepository, and interface extended to MongoRepository with 2 types, the entity and String.
 We have to do one repository for each collection where we want to operate.
 
-´´´java
-
+```java
 package com.sh.repository;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -467,3 +466,5 @@ public interface UsersRepository extends MongoRepository<UserEntity, String>
 }
 
 ´´´
+
+Only we had created one method, find a user by username.Spring data with mongo repositories are not required to implements this interface,Spring do it for you, now we will see how to use this interface.
